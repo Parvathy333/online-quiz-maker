@@ -1,63 +1,131 @@
-# 📝 Online Quiz Maker
+<p align="center">
+  <img src="assets/quiz-maker-banner.svg" alt="Online Quiz Maker — Create, Take &amp; Score Quizzes" width="100%" />
+</p>
 
-## 📌 Project Overview
-Online Quiz Maker is a **full-stack web application** that allows users to create, take, and manage quizzes.  
-The platform offers a smooth experience for both quiz creators and participants, with secure authentication and instant result evaluation.
+<p align="center">
+  <strong>A full-stack web application for creating, taking, and managing quizzes.</strong><br/>
+  Built with Node.js, Express 5, MongoDB (Mongoose), JWT authentication, and clean multi-page Vanilla JS.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-Express%205-339933?style=flat-square&logo=node.js&logoColor=white" alt="Express 5" />
+  <img src="https://img.shields.io/badge/Database-MongoDB%20%2B%20Mongoose-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Auth-JWT%20%2B%20bcryptjs-4A90E2?style=flat-square" alt="JWT Auth" />
+  <img src="https://img.shields.io/badge/UI-HTML%20%7C%20CSS%20%7C%20Vanilla%20JS-50B498?style=flat-square" alt="Frontend" />
+</p>
 
 ---
 
 ## ✨ Features
-- **User Authentication** – Secure user registration and login  
-- **Quiz Creation** – Create quizzes with multiple questions and correct answers  
-- **Quiz Listing** – Browse all available quizzes  
-- **Take Quiz** – Attempt quizzes and submit responses  
-- **Results Display** – View instant quiz results after submission  
-- **User Dashboard** – Personalized welcome page after login  
+
+- **🔐 User Authentication** — secure registration and login powered by **`bcryptjs`** password hashing and **JWT** tokens.
+- **📝 Create Quizzes** — add custom titles, multiple-choice questions, answer options, and correct answers.
+- **📋 Browse Available Quizzes** — view all community-created quizzes with author attribution.
+- **⏱️ Take Quizzes** — clean, distraction-free question interface with instant answer submission.
+- **📊 Immediate Results** — displays score breakdown right after completing a quiz.
+- **👤 Personalized Dashboard** — greets logged-in users with quick navigation to create or take quizzes.
 
 ---
 
-## 🛠️ Technologies Used
+## 📸 Screenshots
 
-### Backend
-- Node.js  
-- Express.js (REST API)  
-- MongoDB (Database)  
-- Mongoose (ODM)  
-- JSON Web Tokens (`jsonwebtoken`) for authentication  
-- `bcryptjs` for password hashing  
-- `dotenv` for environment variables  
-- `cors` for cross-origin requests  
+<p align="center">
+  <img src="screenshots/welcome-page.png.png" alt="Online Quiz Maker Welcome Dashboard" width="48%" />
+  <img src="screenshots/take-quiz.png.png" alt="Available Quizzes List" width="48%" />
+</p>
 
-### Frontend
-- HTML5  
-- CSS3  
-- JavaScript (client-side logic)  
+<details>
+<summary><b>More screenshots (Create Quiz &amp; Login Modal)</b></summary>
+<p align="center">
+  <img src="screenshots/create-quiz-page.png.png" alt="Create Quiz Page" width="48%" />
+  <img src="screenshots/login-modal.png.png" alt="Login Modal" width="48%" />
+</p>
+</details>
 
 ---
 
-## ⚙️ Setup and Installation (Local Development)
+## 🏗️ Architecture
 
-Follow these steps to run the project locally.
+```mermaid
+flowchart LR
+    UI["Multi-Page Frontend<br/>public/*.html + js/"] -- "REST API + JWT" --> API["Express 5 Server<br/>server/app.js"]
+    API --> R1["/routes/authRoutes.js"]
+    API --> R2["/routes/quizRoutes.js"]
+    R1 & R2 --> DB[("MongoDB<br/>User &amp; Quiz Models")]
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Backend** | Node.js, Express 5, Mongoose 8, `dotenv` |
+| **Authentication** | `jsonwebtoken`, `bcryptjs` |
+| **Database** | MongoDB (local or MongoDB Atlas) |
+| **Frontend** | HTML5, CSS3 (`public/css/style.css`), Vanilla JavaScript (`public/js/`) |
+
+---
+
+## 🚀 Setup & Installation
+
+### 1. Prerequisites
+- **Node.js** (LTS recommended)
+- **MongoDB** (local instance or [MongoDB Atlas](https://www.mongodb.com/atlas))
+
+### 2. Clone & Install
+
 ```bash
-### 1️⃣ Prerequisites
-- Node.js (LTS version recommended)  
-- MongoDB Atlas account (or local MongoDB setup)  
-
-### 2️⃣ Clone the Repository
 git clone https://github.com/Parvathy333/online-quiz-maker.git
-cd online-quiz-maker
-
-### 3️⃣ Install Dependencies
+cd online-quiz-maker/server
 npm install
+```
 
-### 4️⃣ Configure Environment Variables
-Create a .env file in the root directory and add:
+### 3. Configure Environment
+
+Create `server/.env`:
+
+```env
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-PORT=5000
+JWT_SECRET=your_secure_jwt_secret
+PORT=3000
+```
 
-### 5️⃣ Start the Server
-npm start
+### 4. Run Locally
 
-The application will run at:
-http://localhost:5000
+```bash
+node app.js
+```
+
+Open **`http://localhost:3000`** in your browser.
+
+---
+
+## 📁 Project Structure
+
+```text
+online-quiz-maker/
+├── assets/
+│   └── quiz-maker-banner.svg    # Custom vector hero banner
+├── public/
+│   ├── index.html               # Welcome dashboard
+│   ├── create-quiz.html         # Quiz builder page
+│   ├── quiz-list.html           # Browse available quizzes
+│   ├── take-quiz.html           # Interactive quiz runner
+│   ├── results.html             # Immediate score summary
+│   ├── css/style.css            # Themed responsive styling
+│   └── js/                      # Page controllers (app, creation, listing, taking, results)
+├── server/
+│   ├── app.js                   # Express 5 entry point
+│   ├── config/db.js             # MongoDB connection
+│   ├── models/                  # User.js & Quiz.js Mongoose schemas
+│   └── routes/                  # authRoutes.js & quizRoutes.js
+├── screenshots/                 # Live app screenshots
+└── README.md
+```
+
+---
+
+<p align="center">
+  Built by <a href="https://github.com/Parvathy333">Parvathy333</a> · Powered by Express, MongoDB &amp; JWT
+</p>
